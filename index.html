@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport"content="width=device-width,initial-scale=1.0">
+    <title>100点換算/平均点出力プログラム</title>
+    <style>
+      *{
+      color:white;
+      }
+      body{
+        background-color:black;
+      }
+    </style>
+  </head>
+  
+  <body>
+    
+    <p>以下のインプットボックスにあなたのテスト結果を入力してください。</p>
+    <br>
+    <input id="eigoScore" type="number" placeholder="英語の得点を入力">
+    <br>
+    <input id="sugakuScore" type="number" placeholder="数学の得点を入力">
+    <br>
+    <input id="kokugoScore" type="number" placeholder="国語の得点を入力">
+    <br>
+    <input id="rikaScore" type="number" placeholder="理科の得点を入力">
+    <br>
+    <input id="syakaiScore" type="number" placeholder="社会の得点を入力">
+    <br>
+    <input id="bijutuScore" type="number" placeholder="美術の得点を入力">
+    <br>
+    <input id="ongakuScore" type="number" placeholder="音楽の得点を入力">
+    <br>
+    <input id="hokentaikuScore" type="number" placeholder="保健体育の得点を入力">
+    <br>
+    <input id="gijutuScore" type="number" placeholder="技術の得点を入力">
+    <br>
+    <input id="kateiScore" type="number" placeholder="家庭の得点を入力">
+    <br>
+    <p>今度はあなたが受けたテストの満点を入力してください。</p>
+    <input id="eigoMax" type="number" placeholder="英語の満点を入力">
+    <br>
+    <input id="sugakuMax" type="number" placeholder="数学の満点を入力">
+    <br>
+    <input id="kokugoMax" type="number" placeholder="国語の満点を入力">
+    <br>
+    <input id="rikaMax" type="number" placeholder="理科の満点を入力">
+    <br>
+    <input id="syakaiMax" type="number" placeholder="社会の満点を入力">
+    <br>
+    <input id="bijutuMax" type="number" placeholder="美術の満点を入力">
+    <br>
+    <input id="ongakuMax" type="number" placeholder="音楽の満点を入力">
+    <br>
+    <input id="hokentaikuMax" type="number" placeholder="保健体育の満点を入力">
+    <br>
+    <input id="gijutuMax" type="number" placeholder="技術の満点を入力">
+    <br>
+    <input id="kateiMax" type="number" placeholder="家庭の満点を入力">
+    <br>
+    <button id="Action" type="button">計算する</button>
+    
+    <table border="1">
+      
+      <tr>
+        <th>教科</th>
+        <th>得点</th>
+        <th>満点</th>
+        <th>100点中</th>
+      </tr>
+      <tr>
+        <td>英語</td>
+        <td id="eigoOut1"></td>
+        <td id="eigoOut2"></td>
+        <td id="eigoOut3"></td>
+      </tr>
+      <tr>
+        <td>数学</td>
+        <td id="sugakuOut1"></td>
+        <td id="sugakuOut2"></td>
+        <td id="sugakuOut3"></td>
+      </tr>
+      <tr>
+        <td>国語</td>
+        <td id="kokugoOut1"></td>
+        <td id="kokugoOut2"></td>
+        <td id="kokugoOut3"></td>
+      </tr>
+      <tr>
+        <td>理科</td>
+        <td id="rikaOut1"></td>
+        <td id="rikaOut2"></td>
+        <td id="rikaOut3"></td>
+      </tr>
+      <tr>
+        <td>社会</td>
+        <td id="syakaiOut1"></td>
+        <td id="syakaiOut2"></td>
+        <td id="syakaiOut3"></td>
+      </tr>
+      <tr>
+        <td>美術</td>
+        <td id="bijutuOut1"></td>
+        <td id="bijutuOut2"></td>
+        <td id="bijutuOut3"></td>
+      </tr>
+      <tr>
+        <td>音楽</td>
+        <td id="ongakuOut1"></td>
+        <td id="ongakuOut2"></td>
+        <td id="ongakuOut3"></td>
+      </tr>
+      <tr>
+        <td>保健体育</td>
+        <td id="hokentaikuOut1"></td>
+        <td id="hokentaikuOut2"></td>
+        <td id="hokentaikuOut3"></td>
+      </tr>
+      <tr>
+        <td>技術</td>
+        <td id="gijutuOut1"></td>
+        <td id="gijutuOut2"></td>
+        <td id="gijutuOut3"></td>
+      </tr>
+      <tr>
+        <td>家庭</td>
+        <td id="kateiOut1"></td>
+        <td id="kateiOut2"></td>
+        <td id="kateiOut3"></td>
+      </tr>
+      
+    </table>
+
+    <h3 id="sum">合計点：</h3>
+    <h2 id="avg">平均点：</h2>
+
+  <script>
+    
+    // 教科一覧
+    const Subjects = [
+    "eigo", "sugaku", "kokugo", "rika", "syakai",
+    "bijutu", "ongaku", "hokentaiku", "gijutu", "katei"
+    ];
+
+    // 100点換算の関数
+    function conversion(subj, a, b) {
+    let result = 100 * a / b;
+
+    document.getElementById(subj + "Out3").textContent =
+        result.toFixed(2);
+
+    return result;
+    }
+
+    function settings() {
+
+    // 各教科の得点を取得
+    let Scores = Subjects.map(subj =>
+        document.getElementById(subj + "Score").value
+    );
+
+    // 各教科の満点を取得
+    let Maxes = Subjects.map(subj =>
+        document.getElementById(subj + "Max").value
+    );
+
+    // 未入力チェック
+    if (Scores.some(v => v.trim() === "") ||
+        Maxes.some(v => v.trim() === "")) {
+        alert("すべての入力欄を埋めてください。");
+        return null;
+    }
+
+    // 文字列を数値に変換
+    Scores = Scores.map(Number);
+    Maxes = Maxes.map(Number);
+
+    // 入力値チェック
+    for (let i = 0; i < Scores.length; i++) {
+
+        if (!Number.isFinite(Scores[i]) ||
+            !Number.isFinite(Maxes[i]) ||
+            Maxes[i] <= 0 ||
+            Scores[i] < 0 ||
+            Scores[i] > Maxes[i]) {
+
+            alert(Subjects[i] + "の得点または満点が不正です。");
+            return null;
+        }
+    }
+
+    // 得点と満点を表に出力
+    for (let i = 0; i < Scores.length; i++) {
+
+        document.getElementById(
+            Subjects[i] + "Out1"
+        ).textContent = Scores[i];
+
+        document.getElementById(
+            Subjects[i] + "Out2"
+        ).textContent = Maxes[i];
+
+    }
+
+    // 100点換算
+    let ConvertedScores = [];
+
+    for (let i = 0; i < Scores.length; i++) {
+
+        let result = conversion(
+            Subjects[i],
+            Scores[i],
+            Maxes[i]
+        );
+
+        ConvertedScores.push(result);
+    }
+
+    return ConvertedScores;
+    }
+
+    // ボタンのクリックイベント
+    document.getElementById("Action").addEventListener("click", function() {
+
+    let ConvertedScores = settings();
+
+    // 入力エラーがあれば終了
+    if (ConvertedScores === null) {
+        return;
+    }
+
+    // 100点換算後の合計点
+    let sum = ConvertedScores.reduce(
+        (total, n) => total + n, 0
+    );
+
+    // 100点換算後の平均点
+    let avg = sum / ConvertedScores.length;
+
+    document.getElementById("sum").textContent =
+        "合計点：" + sum.toFixed(2);
+
+    document.getElementById("avg").textContent =
+        "平均点：" + avg.toFixed(2);
+
+    });
+
+    
+  </script>
+
+  </body>
+    
+</html>
